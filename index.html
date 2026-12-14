@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <meta name="description" content="Roof Runner: a browser endless runner written in TypeScript." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Roof Runner</title>
+    <meta name="claude:search" content="A browser endless runner game. You steer a small white delivery robot along a three-lane rooftop track at dusk, switching lanes, jumping crates and sliding under drones while collecting glowing energy cells. Canvas-drawn pseudo-3D city skyline in purple and orange tones." />
+  </head>
+  <body>
+    <canvas id="game" aria-label="Roof Runner game"></canvas>
+
+    <div id="hud" class="hud" hidden>
+      <div><span class="label">Score</span><span id="score">0</span></div>
+      <div><span class="label">Cells</span><span id="cells">0</span></div>
+      <div><span class="label">Best</span><span id="best">0</span></div>
+    </div>
+
+    <section id="menu" class="screen">
+      <h1>Roof Runner</h1>
+      <p class="tagline">Pip the delivery robot has a parcel to drop off across the city's rooftops. How far can you get?</p>
+      <button data-action="start">Start run</button>
+      <ul class="controls">
+        <li><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd> change lanes</li>
+        <li><kbd>↑</kbd> <kbd>W</kbd> or <kbd>Space</kbd> jump over crates</li>
+        <li><kbd>↓</kbd> or <kbd>S</kbd> slide under drones</li>
+        <li>Dodge the tall vents. <kbd>P</kbd> pauses, <kbd>M</kbd> mutes</li>
+        <li>On a phone: swipe left, right, up or down</li>
+      </ul>
+    </section>
+
+    <section id="paused" class="screen" hidden>
+      <h2>Paused</h2>
+      <button id="resume">Resume</button>
+    </section>
+
+    <section id="over" class="screen" hidden>
+      <h2>Delivery failed</h2>
+      <p class="big"><span id="final-score">0</span></p>
+      <p id="new-best" class="badge" hidden>New best!</p>
+      <p>Best: <span id="final-best">0</span></p>
+      <button data-action="start">Run again</button>
+      <p class="hint">Press <kbd>Enter</kbd> or <kbd>Space</kbd> to retry</p>
+    </section>
+
+    <button id="mute" class="mute">Sound: on</button>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
