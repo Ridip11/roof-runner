@@ -76,3 +76,7 @@ Every push to `main` runs the tests, builds the game and publishes `dist/` to Gi
 ## License
 
 [MIT](LICENSE)
+
+## Historical milestone
+
+The original undergraduate project was developed in 2024. The retrospective year-end milestone was recorded in December 2026 and is not an original Git commit.
